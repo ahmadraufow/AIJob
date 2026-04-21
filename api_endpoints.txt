@@ -1,0 +1,116 @@
+POST /api/Ai/ask
+POST /api/Ai/analyze-cv
+GET /api/Ai/skill-gap/{userId}/{jobId}
+POST /api/Ai/improve-job
+POST /api/Ai/draft-cover-letter
+POST /api/Ai/draft-message
+POST /api/Auth/register
+POST /api/Auth/login
+GET /api/Auth/external/{provider}
+GET /api/Auth/external-callback
+POST /api/Auth/refresh-token
+POST /api/Auth/logout
+POST /api/Auth/forgot-password
+POST /api/Auth/reset-password
+POST /api/Connection/send/{addresseeId}
+POST /api/Connection/send-by-email
+PUT /api/Connection/{connectionId}/respond
+GET /api/Connection/{id}
+GET /api/Connection/my
+GET /api/Connection/pending
+GET /api/Connection/all
+DELETE /api/Connection/{connectionId}
+POST, GET /api/Conversation
+GET, DELETE /api/Conversation/{id}
+POST /api/Conversation/{id}/delete
+POST, GET /api/Education
+GET, PUT, DELETE /api/Education/{id}
+GET /api/Education/by-profile/{profileId}
+POST /api/Endorsement
+DELETE, GET /api/Endorsement/{id}
+GET /api/Endorsement/by-profile-skill/{profileSkillId}
+GET /api/Endorsement/by-user/{userId}
+POST, GET /api/Job
+GET /api/Job/mine
+GET, PUT, DELETE /api/Job/{id}
+GET /api/Job/paged
+GET /api/Job/by-organization/{organizationId}
+GET /api/Job/search
+POST /api/JobApplication
+GET, PUT, DELETE /api/JobApplication/{id}
+GET /api/JobApplication/paged
+GET /api/JobApplication/by-user/{userId}
+GET /api/JobApplication/by-job/{jobId}
+PATCH /api/JobApplication/{id}/status
+POST, GET /api/JobCategory
+GET, PUT, DELETE /api/JobCategory/{id}
+GET /api/JobMatching/recommended-jobs/{userId}
+GET /api/JobMatching/recommended-applicants/{jobId}
+GET /api/JobMatching/match-explanation/{userId}/{jobId}
+POST, GET /api/JobSkill
+GET, PUT, DELETE /api/JobSkill/{id}
+GET /api/JobSkill/by-job/{jobId}
+POST, GET /api/Language
+GET, PUT, DELETE /api/Language/{id}
+GET /api/Language/search
+POST /api/Message
+GET, DELETE /api/Message/{id}
+GET /api/Message/by-conversation/{conversationId}
+POST /api/Notification
+GET, DELETE /api/Notification/{id}
+GET /api/Notification/paged
+GET /api/Notification/by-user/{userId}
+PATCH /api/Notification/{id}/read
+POST, GET /api/Organization
+GET /api/Organization/mine
+GET, PUT, DELETE /api/Organization/{id}
+GET /api/Organization/paged
+GET /api/Organization/search
+POST, GET /api/OrganizationMember
+POST /api/OrganizationMember/invite
+PUT /api/OrganizationMember/invitation/{invitationId}/respond
+GET, PUT, DELETE /api/OrganizationMember/{id}
+GET /api/OrganizationMember/by-organization/{organizationId}
+POST, GET /api/Post
+GET, PUT, DELETE /api/Post/{id}
+GET /api/Post/feed
+POST /api/Post/{postId}/like
+POST /api/Post/{postId}/repost
+GET, POST /api/Post/{postId}/comments
+POST /api/Profile
+GET, PUT, DELETE /api/Profile/{id}
+GET /api/Profile/by-user/{userId}
+POST, GET /api/ProfileLanguage
+GET, PUT, DELETE /api/ProfileLanguage/{id}
+GET /api/ProfileLanguage/by-profile/{profileId}
+POST, GET /api/ProfileSkill
+GET, PUT, DELETE /api/ProfileSkill/{id}
+GET /api/ProfileSkill/by-profile/{profileId}
+DELETE /api/ProfileSkill/profile/{profileId}/skill/{skillId}
+POST /api/Recommendation
+DELETE, GET /api/Recommendation/{id}
+GET /api/Recommendation/by-recipient/{recipientId}
+POST, GET /api/Skill
+GET, PUT, DELETE /api/Skill/{id}
+GET /api/Skill/search
+POST /api/Upload/cv
+POST /api/Upload/photo
+GET /api/User/me
+GET /api/User/directory
+PUT /api/User/{id}
+POST, GET /api/UserEducation
+GET, PUT, DELETE /api/UserEducation/{id}
+GET /api/UserEducation/by-user/{userId}
+POST, GET /api/UserExperience
+GET, PUT, DELETE /api/UserExperience/{id}
+GET /api/UserExperience/by-user/{userId}
+POST /api/UserProfile
+GET, PUT, DELETE /api/UserProfile/{id}
+GET /api/UserProfile/by-user/{userId}
+POST /api/UserProfile/public-by-users
+GET /api/UserProfile/member/{userId}
+GET, PUT /api/UserSettings/me
+POST, GET /api/UserSkill
+GET, PUT, DELETE /api/UserSkill/{id}
+GET /api/UserSkill/by-user/{userId}
+DELETE /api/UserSkill/user/{userId}/skill/{skillId}

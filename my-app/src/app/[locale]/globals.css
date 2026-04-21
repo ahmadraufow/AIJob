@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Design System Tokens: Aura AI */
+:root {
+  /* Light Mode (Cloud Aesthetic) */
+  --primary: 262 83% 58%;
+  --primary-glow: 262 83% 58% / 0.15;
+  --secondary: 210 40% 96.1%;
+  --accent: 190 90% 50%;
+  --accent-glow: 190 90% 50% / 0.2;
+  --background: 222 47% 98%;
+  --foreground: 222 47% 11%;
+  --radius-sq: 2.5rem;
+  --radius-md: 1.25rem;
+  
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.04);
+  --mesh-opacity: 0.15;
+  --mesh-color-1: hsla(262, 83%, 58%, 0.15);
+  --mesh-color-2: hsla(190, 90%, 50%, 0.12);
+}
+
+[data-theme='dark'] {
+  /* Dark Mode (Neural Slate Aesthetic) */
+  --background: 222 47% 4%;
+  --foreground: 210 40% 98%;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(15, 23, 42, 0.8);
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --mesh-opacity: 0.2;
+  --mesh-color-1: hsla(262, 80%, 40%, 0.25);
+  --mesh-color-2: hsla(190, 80%, 30%, 0.2);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  @apply antialiased overflow-x-hidden selection:bg-purple-100 selection:text-purple-900;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Premium Layout Utilities */
+.bg-mesh {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, var(--mesh-color-1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, var(--mesh-color-2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, var(--mesh-color-1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--mesh-color-2) 0px, transparent 50%);
+  background-attachment: fixed;
+  transition: background-color 0.5s ease;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  @apply shadow-[0_8px_32px_rgba(0,0,0,0.08)];
+  transition: background 0.5s ease, border 0.5s ease;
+}
+
+.premium-card {
+  background: var(--card-bg);
+  @apply rounded-[var(--radius-sq)] border border-transparent shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)] transition-all duration-700 hover:shadow-[0_40px_80px_-15px_rgba(124,58,237,0.15)] hover:-translate-y-2 overflow-hidden;
+  border-color: var(--glass-border);
+}
+
+[data-theme='dark'] .premium-card {
+    background: linear-gradient(to bottom right, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-aura {
+  @apply relative overflow-hidden transition-all duration-500 bg-slate-900 text-white font-black uppercase tracking-widest text-[11px] rounded-[var(--radius-md)] px-8 py-4 shadow-xl shadow-slate-900/10 hover:shadow-purple-500/30 hover:bg-purple-600 active:scale-95;
+}
+
+[data-theme='dark'] .btn-aura {
+    @apply bg-white text-slate-900 shadow-purple-900/20 hover:bg-purple-50;
+}
+
+.btn-aura::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    transition: transform 0.6s ease;
+}
+
+.btn-aura:hover::after {
+    @apply translate-x-full;
+}
+
+/* Modern Typography */
+h1, h2, h3, h4 {
+  @apply tracking-tighter leading-tight font-black;
+  text-wrap: balance;
+}
+
+.aura-text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-slate-900 via-purple-600 to-indigo-600;
+}
+
+[data-theme='dark'] .aura-text-gradient {
+    @apply from-white via-purple-400 to-indigo-300;
+}
+
+.aura-text-glow {
+    text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Animations */
+@keyframes aura-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200/50 rounded-full border-2 border-transparent bg-clip-content hover:bg-slate-300;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+    @apply bg-slate-800/50 hover:bg-slate-700;
+}
+
+.neural-grid {
+    background-image: radial-gradient(circle, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
